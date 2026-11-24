@@ -181,6 +181,7 @@ main:focus {
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -202,6 +203,12 @@ main:focus {
   margin: 0 0.75rem 0.75rem;
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+.card a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
 }
 
 .card a {
