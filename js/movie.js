@@ -1,0 +1,67 @@
+import { getMovie } from './api.js';
+import { createPoster } from './card.js';
+
+const id = new URLSearchParams(window.location.search).get('id');
+
+const status = document.querySelector('#status');
+const article = document.querySelector('#movie');
+
+function setText(selector, value) {
+  const element = document.querySelector(selector);
+  element.textContent = value === 'N/A' ? 'Non disponible' : value;
+}
+
+function formatDate(date) {
+  if (!date || date === 'N/A') return 'N/A';
+  return new Date(date).toLocaleDateString('fr-FR');
+}
+
+function showRatings(ratings) {
+  const list = document.querySelector('#ratings');
+
+  if (ratings.length === 0) {
+    list.textContent = 'Aucune note pour le moment.';
+    return;
+  }
+
+  ratings.forEach((rating) => {
+    const item = document.createElement('li');
+    item.textContent = `${rating.Source} : ${rating.Value}`;
+    list.append(item);
+  });
+}
+
+function showMovie(movie) {
+  document.title = `CinéVillage - ${movie.Title}`;
+  document.querySelector('#poster').append(createPoster(movie));
+
+  setText('#title', movie.Title);
+  setText('#plot', movie.Plot);
+  setText('#genre', movie.Genre);
+  setText('#actors', movie.Actors);
+  setText('#released', formatDate(movie.Released));
+  setText('#dvd', formatDate(movie.DVD));
+  showRatings(movie.Ratings);
+
+  article.hidden = false;
+}
+
+async function loadMovie() {
+  status.textContent = 'Chargement...';
+
+  try {
+    const movie = await getMovie(id, 'full');
+
+    if (movie.Response === 'False') {
+      status.textContent = 'Film introuvable.';
+      return;
+    }
+
+    showMovie(movie);
+    status.textContent = '';
+  } catch {
+    status.textContent = 'Impossible de charger le film.';
+  }
+}
+
+loadMovie();
