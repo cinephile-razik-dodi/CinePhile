@@ -185,6 +185,9 @@ footer a {
     justify-content: space-between;
     padding: 1rem 2rem;
   }
+  nav {
+    margin-left: auto;
+  }
 
   main {
     padding: 2rem;
@@ -213,4 +216,17 @@ footer a {
 main:focus {
   outline: none;
 
+}
+
+[data-theme='light'] {
+  --background: #f7f7fb;
+  --surface: #e6e6f0;
+  --text: #14141f;
+  --muted: #45455a;
+  --accent: #8a4b00;
+}
+
+.theme {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
 }
