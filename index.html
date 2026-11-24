@@ -3,10 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Les films tendances à découvrir au CinéVillage." />
+    <link rel="icon" href="images/favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
     <title>CinéVillage - Accueil</title>
   </head>
   <body>
+    <a class="skip-link" href="#content">Aller au contenu</a>
     <header>
       <a class="logo" href="index.html">CinéVillage</a>
       <nav aria-label="Menu principal">
@@ -14,12 +17,15 @@
         <a href="search.html">Rechercher</a>
       </nav>
     </header>
-    <main>
+    <main id="content" tabindex="-1">
       <h1>Films tendances</h1>
       <ul id="movies" class="movies"></ul>
       <p id="status" role="status"></p>
       <button id="load-more" type="button">Charger plus de films</button>
     </main>
+    <footer>
+      <p>CinéVillage - Films fournis par <a href="https://www.omdbapi.com/">OMDb</a></p>
+    </footer>
     <script type="module" src="js/home.js"></script>
   </body>
 </html>
