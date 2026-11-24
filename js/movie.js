@@ -41,6 +41,10 @@ function showMovie(movie) {
   setText('#actors', movie.Actors);
   setText('#released', formatDate(movie.Released));
   setText('#dvd', formatDate(movie.DVD));
+  setText('#director', movie.Director);
+  setText('#actors', movie.Actors);
+  setText('#runtime', movie.Runtime);
+  setText('#awards', movie.Awards);
   showRatings(movie.Ratings);
 
   article.hidden = false;
