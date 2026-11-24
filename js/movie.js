@@ -21,7 +21,9 @@ function showRatings(ratings) {
   const list = document.querySelector('#ratings');
 
   if (ratings.length === 0) {
-    list.textContent = 'Aucune note pour le moment.';
+    const item = document.createElement('li');
+    item.textContent = 'Aucune note pour le moment';
+    list.append(item);
     return;
   }
 
@@ -56,6 +58,12 @@ function setBackLink() {
   }
 }
 
+function showError(message) {
+  const title = document.createElement('h1');
+  title.textContent = message;
+  status.replaceChildren(title);
+}
+
 async function loadMovie() {
   status.textContent = 'Chargement...';
 
@@ -63,14 +71,14 @@ async function loadMovie() {
     const movie = await getMovie(id, 'full');
 
     if (movie.Response === 'False') {
-      status.textContent = 'Film introuvable.';
+      showError('Film introuvable');
       return;
     }
 
     showMovie(movie);
     status.textContent = '';
   } catch {
-    status.textContent = 'Impossible de charger le film.';
+    showError('Impossible de charger le film');
   }
 }
 
