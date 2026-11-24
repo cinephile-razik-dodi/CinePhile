@@ -1,0 +1,171 @@
+:root {
+  --background: #14141f;
+  --surface: #20202f;
+  --text: #f5f5fa;
+  --muted: #c3c3d1;
+  --accent: #ffc857;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* En-tête */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--surface);
+}
+
+.logo {
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  padding: 0.5rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Contenu */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Boutons */
+button,
+.card a {
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--background);
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.card a:hover {
+  background: var(--text);
+}
+
+button {
+  display: block;
+  margin: 2rem auto;
+}
+
+/* Recherche */
+.search label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.search input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--muted);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+/* Liste des films */
+.movies {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.card img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.card h2 {
+  margin: 0.75rem;
+  font-size: 1rem;
+}
+
+.card p {
+  margin: 0 0.75rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.card a {
+  margin: auto 0.75rem 0.75rem;
+}
+
+/* Ordinateur */
+@media (min-width: 768px) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+  }
+
+  main {
+    padding: 2rem;
+  }
+
+  .movies {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}

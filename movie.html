@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/movie.css" />
+    <title>CinéVillage - Film</title>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="index.html">CinéVillage</a>
+      <nav aria-label="Menu principal">
+        <a href="index.html">Accueil</a>
+        <a href="search.html">Rechercher</a>
+      </nav>
+    </header>
+    <main>
+      <p id="status" role="status"></p>
+      <article id="movie" class="movie" hidden>
+        <div id="poster" class="movie-poster"></div>
+        <div class="movie-info">
+          <h1 id="title"></h1>
+          <h2>Résumé</h2>
+          <p id="plot" lang="en"></p>
+          <h2>Informations</h2>
+          <dl>
+            <dt>Genre</dt>
+            <dd id="genre"></dd>
+            <dt>Acteurs</dt>
+            <dd id="actors"></dd>
+            <dt>Sortie au cinéma</dt>
+            <dd id="released"></dd>
+            <dt>Sortie en DVD</dt>
+            <dd id="dvd"></dd>
+          </dl>
+          <h2>Notes</h2>
+          <ul id="ratings"></ul>
+        </div>
+      </article>
+    </main>
+    <script type="module" src="js/movie.js"></script>
+  </body>
+</html>

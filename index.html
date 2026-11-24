@@ -3,11 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/style.css" />
     <title>CinéVillage - Accueil</title>
   </head>
   <body>
+    <header>
+      <a class="logo" href="index.html">CinéVillage</a>
+      <nav aria-label="Menu principal">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="search.html">Rechercher</a>
+      </nav>
+    </header>
     <main>
       <h1>Films tendances</h1>
+      <ul id="movies" class="movies"></ul>
+      <p id="status" role="status"></p>
+      <button id="load-more" type="button">Charger plus de films</button>
     </main>
     <script type="module" src="js/home.js"></script>
   </body>
