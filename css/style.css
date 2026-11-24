@@ -146,6 +146,16 @@ button {
 .card a {
   margin: auto 0.75rem 0.75rem;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .card img {
+    transform-origin: bottom;
+    transition: transform 0.3s;
+  }
+
+  .card:hover img {
+    transform: scale(1.05);
+  }
+}
 
 @media (min-width: 768px) {
   header {
