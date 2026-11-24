@@ -1,8 +1,11 @@
 const button = document.querySelector('#theme');
 
 function setTheme(theme) {
+  const isDark = theme === 'dark';
+
   document.documentElement.dataset.theme = theme;
-  button.textContent = theme === 'dark' ? 'Thème clair' : 'Thème sombre';
+  button.textContent = isDark ? '☀️' : '🌙';
+  button.setAttribute('aria-label', isDark ? 'Activer le thème clair' : 'Activer le thème sombre');
   localStorage.setItem('theme', theme);
 }
 
