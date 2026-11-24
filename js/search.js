@@ -51,6 +51,7 @@ async function loadResults() {
 
   button.disabled = false;
 }
+
 function saveQuery() {
   const url = query === '' ? 'search.html' : `search.html?q=${encodeURIComponent(query)}`;
   history.replaceState(null, '', url);
