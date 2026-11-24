@@ -14,6 +14,7 @@ export function createCard(movie) {
   const name = `${movie.Title} (${movie.Year})`;
 
   const title = document.createElement('h2');
+  title.lang = 'en';
   title.textContent = name;
   card.append(createPoster(movie), title);
 
