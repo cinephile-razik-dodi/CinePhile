@@ -4,7 +4,7 @@
   --surface: #20202f;
   --text: #f5f5fa;
   --muted: #c3c3d1;
-  --accent: #ffc857;
+  --accent: #6ea8ff;
 }
 
 [data-theme='light'] {
@@ -12,7 +12,7 @@
   --surface: #e6e6f0;
   --text: #14141f;
   --muted: #45455a;
-  --accent: #8a4b00;
+  --accent: #1d4ed8;
 }
 
 /* Base */
