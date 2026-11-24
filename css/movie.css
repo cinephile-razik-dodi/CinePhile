@@ -40,7 +40,6 @@
   font-weight: bold;
 }
 
-/* Ordinateur */
 @media (min-width: 768px) {
   .movie {
     display: grid;
