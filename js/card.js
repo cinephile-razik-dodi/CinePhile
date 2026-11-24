@@ -11,9 +11,10 @@ export function createPoster(movie) {
 export function createCard(movie) {
   const card = document.createElement('li');
   card.className = 'card';
+  const name = `${movie.Title} (${movie.Year})`;
 
   const title = document.createElement('h2');
-  title.textContent = movie.Title;
+  title.textContent = name;
   card.append(createPoster(movie), title);
 
   if (movie.Plot && movie.Plot !== 'N/A') {
@@ -26,7 +27,7 @@ export function createCard(movie) {
   const link = document.createElement('a');
   link.href = `movie.html?id=${movie.imdbID}`;
   link.textContent = 'En savoir plus';
-  link.setAttribute('aria-label', `En savoir plus sur ${movie.Title}`);
+  link.setAttribute('aria-label', `En savoir plus sur ${name}`);
   card.append(link);
 
   return card;

@@ -52,6 +52,11 @@ async function loadResults() {
   button.disabled = false;
 }
 
+function saveQuery() {
+  const url = query === '' ? 'search.html' : `search.html?q=${encodeURIComponent(query)}`;
+  history.replaceState(null, '', url);
+}
+
 function startSearch() {
   query = input.value.trim();
   page = 1;
@@ -59,6 +64,7 @@ function startSearch() {
   list.replaceChildren();
   button.hidden = true;
   status.textContent = '';
+  saveQuery();
 
   if (query !== '') {
     loadResults();
@@ -71,3 +77,6 @@ input.addEventListener('input', () => {
 });
 
 button.addEventListener('click', loadResults);
+
+input.value = new URLSearchParams(window.location.search).get('q') ?? '';
+startSearch();
