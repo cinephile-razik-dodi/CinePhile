@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Résumé, acteurs et notes d'un film." />
-    <link rel="icon" href="images/favicon.svg" />
+    <link rel="icon" href="images/logo.svg" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/movie.css" />
     <title>CinéVillage - Film</title>
@@ -12,13 +12,18 @@
   <body>
     <a class="skip-link" href="#content">Aller au contenu</a>
     <header>
-      <a class="logo" href="index.html">CinéVillage</a>
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="" width="40" height="40" />
+        CinéVillage
+      </a>
       <nav aria-label="Menu principal">
         <a href="index.html">Accueil</a>
         <a href="search.html">Rechercher</a>
       </nav>
+      <button id="theme" class="theme" type="button" aria-label="Activer le thème clair">☀️</button>
     </header>
     <main id="content" tabindex="-1">
+      <a id="back" class="back" href="index.html">Retour</a>
       <p id="status" role="status"></p>
       <article id="movie" class="movie" hidden>
         <div id="poster" class="movie-poster"></div>
@@ -30,21 +35,28 @@
           <dl>
             <dt>Genre</dt>
             <dd id="genre"></dd>
+            <dt>Réalisateur</dt>
+            <dd id="director"></dd>
             <dt>Acteurs</dt>
             <dd id="actors"></dd>
+            <dt>Durée</dt>
+            <dd id="runtime"></dd>
+            <dt>Récompenses</dt>
+            <dd id="awards" lang="en"></dd>
             <dt>Sortie au cinéma</dt>
             <dd id="released"></dd>
             <dt>Sortie en DVD</dt>
             <dd id="dvd"></dd>
           </dl>
           <h2>Notes</h2>
-          <ul id="ratings"></ul>
+          <ul id="ratings" class="ratings"></ul>
         </div>
       </article>
     </main>
     <footer>
       <p>CinéVillage - Films fournis par <a href="https://www.omdbapi.com/">OMDb</a></p>
     </footer>
+    <script type="module" src="js/theme.js"></script>
     <script type="module" src="js/movie.js"></script>
   </body>
 </html>

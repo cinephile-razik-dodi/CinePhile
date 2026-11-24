@@ -1,4 +1,5 @@
 import { getMovie } from './api.js';
+import { translateGenres } from './genres.js';
 import { createPoster } from './card.js';
 
 const id = new URLSearchParams(window.location.search).get('id');
@@ -37,13 +38,22 @@ function showMovie(movie) {
 
   setText('#title', movie.Title);
   setText('#plot', movie.Plot);
-  setText('#genre', movie.Genre);
-  setText('#actors', movie.Actors);
+  setText('#genre', translateGenres(movie.Genre));
   setText('#released', formatDate(movie.Released));
   setText('#dvd', formatDate(movie.DVD));
+  setText('#director', movie.Director);
+  setText('#actors', movie.Actors);
+  setText('#runtime', movie.Runtime);
+  setText('#awards', movie.Awards);
   showRatings(movie.Ratings);
 
   article.hidden = false;
+}
+
+function setBackLink() {
+  if (document.referrer.startsWith(window.location.origin)) {
+    document.querySelector('#back').href = document.referrer;
+  }
 }
 
 async function loadMovie() {
@@ -63,5 +73,7 @@ async function loadMovie() {
     status.textContent = 'Impossible de charger le film.';
   }
 }
+
+setBackLink();
 
 loadMovie();
