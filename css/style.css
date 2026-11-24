@@ -32,7 +32,6 @@ img {
   outline-offset: 3px;
 }
 
-/* En-tête */
 header {
   display: flex;
   flex-direction: column;
@@ -66,14 +65,12 @@ nav a[aria-current] {
   text-decoration: underline;
 }
 
-/* Contenu */
 main {
   max-width: 1200px;
   margin: 0 auto;
   padding: 1rem;
 }
 
-/* Boutons */
 button,
 .card a {
   padding: 0.75rem;
@@ -98,7 +95,6 @@ button {
   margin: 2rem auto;
 }
 
-/* Recherche */
 .search label {
   display: block;
   margin-bottom: 0.5rem;
@@ -114,7 +110,6 @@ button {
   font: inherit;
 }
 
-/* Liste des films */
 .movies {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -152,7 +147,6 @@ button {
   margin: auto 0.75rem 0.75rem;
 }
 
-/* Ordinateur */
 @media (min-width: 768px) {
   header {
     flex-direction: row;
@@ -168,4 +162,22 @@ button {
     grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
   }
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: -9999px;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--background);
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+main:focus {
+  outline: none;
 }
