@@ -38,7 +38,6 @@ function showMovie(movie) {
   setText('#title', movie.Title);
   setText('#plot', movie.Plot);
   setText('#genre', movie.Genre);
-  setText('#actors', movie.Actors);
   setText('#released', formatDate(movie.Released));
   setText('#dvd', formatDate(movie.DVD));
   setText('#director', movie.Director);

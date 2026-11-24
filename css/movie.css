@@ -1,4 +1,8 @@
-.movie-poster {
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}.movie-poster {
   max-width: 300px;
   margin: 0 auto;
 }
