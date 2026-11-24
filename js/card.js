@@ -18,6 +18,7 @@ export function createCard(movie) {
 
   if (movie.Plot && movie.Plot !== 'N/A') {
     const plot = document.createElement('p');
+    plot.lang = 'en';
     plot.textContent = movie.Plot;
     card.append(plot);
   }
