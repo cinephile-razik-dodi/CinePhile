@@ -50,6 +50,12 @@ function showMovie(movie) {
   article.hidden = false;
 }
 
+function setBackLink() {
+  if (document.referrer.startsWith(window.location.origin)) {
+    document.querySelector('#back').href = document.referrer;
+  }
+}
+
 async function loadMovie() {
   status.textContent = 'Chargement...';
 
@@ -67,5 +73,7 @@ async function loadMovie() {
     status.textContent = 'Impossible de charger le film.';
   }
 }
+
+setBackLink();
 
 loadMovie();

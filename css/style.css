@@ -1,3 +1,8 @@
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
 :root {
   --background: #14141f;
   --surface: #20202f;
@@ -207,4 +212,5 @@ footer a {
 
 main:focus {
   outline: none;
+
 }
