@@ -1,4 +1,5 @@
 import { getMovie } from './api.js';
+import { translateGenres } from './genres.js';
 import { createPoster } from './card.js';
 
 const id = new URLSearchParams(window.location.search).get('id');
@@ -37,7 +38,7 @@ function showMovie(movie) {
 
   setText('#title', movie.Title);
   setText('#plot', movie.Plot);
-  setText('#genre', movie.Genre);
+  setText('#genre', translateGenres(movie.Genre));
   setText('#released', formatDate(movie.Released));
   setText('#dvd', formatDate(movie.DVD));
   setText('#director', movie.Director);

@@ -24,7 +24,22 @@
   color: var(--muted);
 }
 
-/* Ordinateur */
+.ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ratings li {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 2rem;
+  background: var(--surface);
+  font-weight: bold;
+}
+
 @media (min-width: 768px) {
   .movie {
     display: grid;
