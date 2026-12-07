@@ -6,6 +6,7 @@
     <meta name="description" content="Les films tendances à découvrir au CinéVillage." />
     <link rel="icon" href="images/logo.svg" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/banner.css" />
     <title>CinéPhile - Accueil</title>
   </head>
   <body>
@@ -23,6 +24,11 @@
     </header>
     <main id="content" tabindex="-1">
       <h1>Films tendances</h1>
+      <section id="banner" class="banner" aria-label="Films à la une" hidden>
+      <div id="banner-backdrop" class="banner-backdrop"></div>
+      <div id="banner-slide" class="banner-slide"></div>
+      <div id="banner-dots" class="banner-dots"></div>
+      </section>
       <ul id="movies" class="movies"></ul>
       <p id="status" role="status"></p>
       <button id="load-more" type="button">Charger plus de films</button>
