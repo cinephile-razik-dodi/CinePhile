@@ -1,8 +1,19 @@
 .back {
   display: inline-block;
   margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
   color: var(--accent);
-}.movie-poster {
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.back:hover {
+  background: var(--accent);
+  color: var(--background);
+}
+.movie-poster {
   max-width: 300px;
   margin: 0 auto;
 }
