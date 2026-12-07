@@ -1,8 +1,10 @@
 import { getMovie } from './api.js';
 import { createCard } from './card.js';
 import { trendingIds } from './trending.js';
+import { BANNER_SIZE, initBanner } from './banner.js';
 
 const MOVIES_PER_PAGE = 4;
+const otherIds = trendingIds.slice(BANNER_SIZE);
 
 const list = document.querySelector('#movies');
 const status = document.querySelector('#status');
@@ -15,12 +17,12 @@ async function loadMovies() {
   status.textContent = 'Chargement...';
 
   try {
-    const ids = trendingIds.slice(shown, shown + MOVIES_PER_PAGE);
+    const ids = otherIds.slice(shown, shown + MOVIES_PER_PAGE);
     const movies = await Promise.all(ids.map((id) => getMovie(id)));
 
     list.append(...movies.map((movie) => createCard(movie)));
     shown += ids.length;
-    button.hidden = shown >= trendingIds.length;
+    button.hidden = shown >= otherIds.length;
     status.textContent = '';
   } catch {
     status.textContent = 'Impossible de charger les films.';
@@ -31,3 +33,4 @@ async function loadMovies() {
 
 button.addEventListener('click', loadMovies);
 loadMovies();
+initBanner();

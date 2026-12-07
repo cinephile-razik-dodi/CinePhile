@@ -1,0 +1,152 @@
+.banner {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  padding: 1.5rem 1rem 1rem;
+  border-radius: 16px;
+  background: #14141f;
+  color: #ffffff;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.banner:active {
+  cursor: grabbing;
+}
+
+.banner-backdrop,
+.banner-backdrop::after {
+  position: absolute;
+  inset: 0;
+}
+
+.banner-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(6px);
+  transform: scale(1.1);
+}
+
+.banner-backdrop::after {
+  background: linear-gradient(90deg, rgb(10 10 20 / 95%), rgb(10 10 20 / 70%));
+  content: '';
+}
+
+.banner-slide,
+.banner-dots {
+  position: relative;
+}
+
+.banner-slide {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.banner-slide img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.banner-text h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.banner-text p {
+  margin: 0 0 1rem;
+  color: #e6e6f0;
+}
+
+.banner-text a {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #6ea8ff;
+  color: #14141f;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.banner-text a:hover {
+  background: #ffffff;
+}
+
+.banner-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+}
+
+.banner-dot {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0.375rem solid transparent;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 50%);
+  background-clip: padding-box;
+}
+
+.banner-dot:hover {
+  background-color: #ffffff;
+}
+
+.banner-dot[aria-current='true'] {
+  width: 2.75rem;
+  background-color: #6ea8ff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner {
+    transition: transform 0.3s;
+  }
+
+  .banner:hover {
+    transform: scale(1.02);
+  }
+
+  .banner-dot {
+    transition: width 0.3s;
+  }
+
+  .banner-slide > *,
+  .banner-backdrop img {
+    animation: banner-fade 0.4s;
+  }
+}
+
+@keyframes banner-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .banner {
+    padding: 3rem 3rem 1.5rem;
+  }
+
+  .banner-slide {
+    grid-template-columns: 14rem 1fr;
+    gap: 2.5rem;
+  }
+
+  .banner-text {
+    max-width: 40rem;
+  }
+
+  .banner-text h2 {
+    font-size: 2.5rem;
+  }
+
+  .banner-text p {
+    font-size: 1.125rem;
+  }
+}
