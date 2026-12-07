@@ -33,8 +33,27 @@
       <p id="status" role="status"></p>
       <button id="load-more" type="button">Charger plus de films</button>
     </main>
-    <footer>
-      <p>CinéPhile - Films fournis par <a href="https://www.omdbapi.com/">OMDb</a></p>
+        <footer>
+      <div class="footer-top">
+        <a class="logo" href="index.html">
+          <img src="images/logo.svg" alt="" width="40" height="40" />
+          CinéPhile
+        </a>
+        <nav class="footer-nav" aria-label="Pied de page">
+          <a href="index.html">Accueil</a>
+          <a href="search.html">Rechercher</a>
+        </nav>
+        <a class="back-to-top" href="#content" aria-label="Retour en haut">↑</a>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 CinéPhile · Réalisé par Abderazik Kadri et Dodiel-Faek Abdallah</p>
+        <p>
+          Films fournis par
+          <a href="https://www.omdbapi.com/" target="_blank" rel="noopener">OMDb<span class="visually-hidden"> (nouvel onglet)</span></a>
+          ·
+          <a href="https://github.com/kadrirazik50-rgb/CineVillage" target="_blank" rel="noopener">Code sur GitHub<span class="visually-hidden"> (nouvel onglet)</span></a>
+        </p>
+      </div>
     </footer>
     <script type="module" src="js/theme.js"></script>
     <script type="module" src="js/home.js"></script>
