@@ -35,7 +35,7 @@ function showRatings(ratings) {
 }
 
 function showMovie(movie) {
-  document.title = `CinéVillage - ${movie.Title}`;
+  document.title = `CinéPhile - ${movie.Title}`;
   document.querySelector('#poster').append(createPoster(movie));
 
   setText('#title', movie.Title);

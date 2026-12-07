@@ -1,4 +1,4 @@
-# CinéVillage
+# CinéPhile
 
 Site d'un cinéma de village. Les films viennent de l'API [OMDb](https://www.omdbapi.com/).
 
