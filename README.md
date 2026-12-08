@@ -2,7 +2,7 @@
 
 Site d'un cinéma de village. Les films viennent de l'API [OMDb](https://www.omdbapi.com/).
 
-Dépôt GitHub : https://github.com/kadrirazik50-rgb/CinePhile
+Dépôt GitHub : https://github.com/cinephile-razik-dodi/CinePhile
 
 ## Lancer le site
 
