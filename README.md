@@ -30,4 +30,4 @@ Dépôt GitHub : https://github.com/cinephile-razik-dodi/CinePhile
 ## Auteurs
 
 - Abderazik Kadri
-- Dodi el-Faek Abdallah
+-  Abdallah Dodi el-faek
