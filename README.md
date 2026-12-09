@@ -27,6 +27,7 @@ Dépôt GitHub : https://github.com/cinephile-razik-dodi/CinePhile
 - `develop` : version en cours
 - `feature/...` et `docs/...` : une branche par tâche
 
-- ##Auteurs
-- * **Razik**
-  *  **Dodi el-faek**
+## Auteurs
+
+- Abderazik Kadri
+- Dodi el-Faek Abdallah
