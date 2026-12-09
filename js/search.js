@@ -1,3 +1,5 @@
+//Recherche dynamique des films via l'API OMDb
+
 import { searchMovies } from './api.js';
 import { createCard } from './card.js';
 
