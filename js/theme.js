@@ -1,3 +1,5 @@
+//Gestion du basculement entre le mode sombre et le mode clair
+
 const button = document.querySelector('#theme');
 
 function setTheme(theme) {
