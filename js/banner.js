@@ -91,6 +91,7 @@ function blockClickAfterSwipe(event) {
   }
 }
 
+
 export async function initBanner() {
   try {
     const ids = trendingIds.slice(0, BANNER_SIZE);
